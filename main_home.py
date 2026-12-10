@@ -331,7 +331,7 @@ def main() -> None:
         st.subheader("🗺️ India Map (click a lake point)")
         st.caption(f"Showing {len(display_gdf):,} lake points inside the India bounding box.")
 
-        m = folium.Map(location=[22.5, 79.0], zoom_start=5, tiles="CartoDB positron")
+        m = folium.Map(location=[22.5, 79.0], zoom_start=5, tiles="OpenStreetMap")
 
         if show_states and states_exists:
             try:
