@@ -11,4 +11,4 @@ pyproj==3.6.1
 pillow==10.4.0
 numpy==1.26.4
 openpyxl
-pyarrow
+pyarrow==17.0.0
