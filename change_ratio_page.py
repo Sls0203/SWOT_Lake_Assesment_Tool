@@ -322,31 +322,52 @@ def render_relative_dryness_panel(cr_df: pd.DataFrame, lake_id: str):
 
         st.markdown('<div class="dryness-card">', unsafe_allow_html=True)
         st.markdown('<div class="dryness-card-title">Dry Share</div>', unsafe_allow_html=True)
+              
+        fig_gauge = go.Figure(
+            go.Indicator(
+                mode="gauge+number",
+                value=dry_percent,
+                number={
+                    "suffix": "%",
+                    "font": {"color": TEXT, "size": 24},
+                },
+                domain={
+                    "x": [0.08, 0.92],
+                    "y": [0.05, 1.0],
+                },
+                gauge={
+                    "axis": {
+                        "range": [0, 100],
+                        "tickmode": "array",
+                        "tickvals": [0, 20, 40, 60, 80, 100],
+                        "ticktext": ["0", "20", "40", "60", "80", "100"],
+                        "tickcolor": SUBTEXT,
+                        "tickfont": {"color": TEXT, "size": 12},
+                    },
+                    "bar": {"color": DRY},
+                    "bgcolor": CARD,
+                    "borderwidth": 0,
+                    "steps": [
+                        {"range": [0, 50], "color": "#12324a"},
+                        {"range": [50, 100], "color": "#3a1717"},
+                    ],
+                },
+                title={"text": "", "font": {"color": SUBTEXT, "size": 14}},
+            )
+        )
 
-        fig_gauge = go.Figure(go.Indicator(
-            mode="gauge+number",
-            value=dry_percent,
-            number={"suffix": "%", "font": {"color": TEXT, "size": 24}},
-            gauge={
-                "axis": {"range": [0, 100], "tickcolor": SUBTEXT},
-                "bar": {"color": DRY},
-                "bgcolor": CARD,
-                "borderwidth": 0,
-                "steps": [
-                    {"range": [0, 50], "color": "#12324a"},
-                    {"range": [50, 100], "color": "#3a1717"},
-                ],
-            },
-            title={"text": "", "font": {"color": SUBTEXT, "size": 14}},
-        ))
         fig_gauge.update_layout(
-            height=220,
-            margin=dict(l=10, r=10, t=10, b=0),
+            height=280,
+            margin=dict(l=25, r=25, t=10, b=25),
             paper_bgcolor=CARD,
             plot_bgcolor=CARD,
             font=dict(color=TEXT),
         )
+
         st.plotly_chart(fig_gauge, use_container_width=True)
+
+
+
         st.markdown("</div>", unsafe_allow_html=True)
 
         st.markdown('<div class="dryness-card">', unsafe_allow_html=True)
